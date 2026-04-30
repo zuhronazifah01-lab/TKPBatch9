@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKP BATCH 9 — Tes Karakteristik Pribadi</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #4f8ef7;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--text); }
+
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 6px 18px;
+  }
+
+  .timer-icon {
+    width: 18px; height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  #timer {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
+    min-width: 56px;
+    transition: color 0.3s;
+  }
+
+  #timer.warn { color: var(--amber); }
+  #timer.danger { color: var(--red); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    height: 3px;
+    background: var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+  }
+
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── START SCREEN ── */
+  #start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .start-badge {
+    display: inline-block;
+    background: rgba(79,142,247,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .start-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #e2e8f0 30%, #4f8ef7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .start-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 480px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 12px;
+    text-align: center;
+  }
+
+  .info-card .num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .info-card .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 0 32px rgba(79,142,247,0.3);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 48px rgba(79,142,247,0.45);
+    background: #6aa0ff;
+  }
+
+  /* ── QUIZ SCREEN ── */
+  #quiz-screen {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+  }
+
+  .q-counter {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.15);
+    color: #a78bfa;
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover {
+    background: #1e2535;
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .option-btn.selected {
+    background: rgba(79,142,247,0.12);
+    border-color: var(--accent);
+  }
+
+  .option-btn .opt-key {
+    font-family: 'DM Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    background: rgba(79,142,247,0.12);
+    border-radius: 6px;
+    padding: 2px 8px;
+    min-width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .option-btn.selected .opt-key {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .q-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 50px;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+  }
+
+  .btn-nav:hover { background: #1e2535; border-color: var(--accent); }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .btn-submit {
+    background: var(--green);
+    border: none;
+    color: #fff;
+    border-radius: 50px;
+    padding: 11px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 0 24px rgba(34,197,94,0.25);
+  }
+
+  .btn-submit:hover { opacity: 0.85; transform: scale(1.03); }
+
+  /* ── QUESTION DOTS ── */
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .q-dot {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-weight: 500;
+  }
+
+  .q-dot.answered { background: rgba(79,142,247,0.18); border-color: var(--accent); color: var(--accent); }
+  .q-dot.current { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── REVIEW SCREEN ── */
+  #review-screen {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .review-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .review-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .review-sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .review-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .stat-pill span {
+    color: var(--text);
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--border);
+  }
+
+  .review-item.answered-item { border-left-color: var(--accent); }
+  .review-item.skipped-item { border-left-color: var(--red); }
+
+  .review-q-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .review-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge-answered { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .badge-skipped { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .review-q-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .review-answer-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .review-label { color: var(--muted); }
+
+  .review-choice {
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.3);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+
+  .review-choice-text {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .review-skipped-label {
+    color: var(--red);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  /* ── TIMEOUT OVERLAY ── */
+  #timeout-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 24px;
+  }
+
+  #timeout-overlay.show { display: flex; }
+
+  .timeout-icon {
+    font-size: 64px;
+  }
+
+  .timeout-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .timeout-sub { color: var(--muted); font-size: 15px; max-width: 380px; }
+
+  /* ── ANSWER KEY STYLES ── */
+  .review-item.correct-item { border-left-color: var(--green); }
+  .review-item.wrong-item { border-left-color: var(--red); }
+
+  .badge-correct { background: rgba(34,197,94,0.15); color: var(--green); }
+  .badge-wrong { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .review-key-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .review-key-label { color: var(--green); font-weight: 600; }
+  .review-choice.correct-choice {
+    background: rgba(34,197,94,0.15);
+    border-color: rgba(34,197,94,0.4);
+    color: var(--green);
+  }
+  .review-choice.wrong-user {
+    background: rgba(239,68,68,0.15);
+    border-color: rgba(239,68,68,0.4);
+    color: var(--red);
+  }
+
+  .score-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .score-big {
+    font-size: 56px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+
+  .score-label { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  .score-pills {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .score-pill-green {
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--green);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .score-pill-red {
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: var(--red);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .score-pill-muted {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .info-grid { grid-template-columns: repeat(3, 1fr); }
+    .q-text { font-size: 15px; padding: 18px; }
+    .option-btn { font-size: 14px; padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ░░ START SCREEN ░░ -->
+<div id="start-screen" class="screen active">
+  <div class="start-badge">SKD · TKP · Batch 9</div>
+  <h1 class="start-title">Tes Karakteristik<br>Pribadi</h1>
+  <p class="start-sub">Kerjakan 45 soal dengan jujur sesuai karakter terbaik Anda. Waktu pengerjaan 20 menit.</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="num">45</div>
+      <div class="lbl">Soal</div>
+    </div>
+    <div class="info-card">
+      <div class="num">20'</div>
+      <div class="lbl">Waktu</div>
+    </div>
+    <div class="info-card">
+      <div class="num">A–E</div>
+      <div class="lbl">Pilihan</div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startQuiz()">Mulai Ujian →</button>
+</div>
+
+<!-- ░░ QUIZ SCREEN ░░ -->
+<div id="quiz-main" style="display:none;">
+  <header>
+    <div class="logo">TKP <span>Batch 9</span></div>
+    <div class="timer-wrap">
+      <svg class="timer-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <div id="timer">20:00</div>
+    </div>
+  </header>
+  <div class="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+  <div id="quiz-screen" class="screen active">
+    <div class="q-dots" id="q-dots"></div>
+    <div class="q-counter" id="q-counter">Soal 1 dari 45</div>
+    <div class="section-tag" id="section-tag">Pelayanan Publik</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-list" id="options-list"></div>
+    <div class="q-nav">
+      <button class="btn-nav" id="btn-prev" onclick="goQ(-1)" disabled>← Sebelumnya</button>
+      <button class="btn-submit" id="btn-submit" onclick="submitQuiz()" style="display:none;">Selesai & Lihat Jawaban ✓</button>
+      <button class="btn-nav" id="btn-next" onclick="goQ(1)">Selanjutnya →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ REVIEW SCREEN ░░ -->
+<div id="review-screen-wrap" style="display:none;">
+  <header>
+    <div class="logo">TKP <span>Batch 9</span></div>
+    <div style="font-size:13px;color:var(--muted);">Rekap Jawaban</div>
+  </header>
+  <div id="review-screen">
+    <div class="review-header">
+      <div class="review-title">📋 Rekap Jawaban</div>
+      <div class="review-sub">Berikut jawaban yang telah kamu pilih. Ingat untuk merefleksikan setiap pilihan!</div>
+      <div class="review-stats" id="review-stats"></div>
+    </div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<!-- ░░ TIMEOUT OVERLAY ░░ -->
+<div id="timeout-overlay">
+  <div class="timeout-icon">⏰</div>
+  <div class="timeout-title">Waktu Habis!</div>
+  <div class="timeout-sub">Waktu pengerjaan telah berakhir. Jawaban kamu akan langsung dikumpulkan.</div>
+  <button class="btn-start" onclick="forceSubmit()" style="margin-top:8px;">Lihat Rekap Jawaban →</button>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const SECTIONS = {
+  A: "Pelayanan Publik",
+  B: "Jejaring Kerja",
+  C: "Sosial Budaya"
+};
+
+const questions = [
+  // A. PELAYANAN PUBLIK (1-10)
+  {
+    sec: "A",
+    text: "Anda Kepala Subbag Humas Dukcapil Medan. Warga komplain karena aplikasi KTP online error pasca-banjir 2026. Rekan divisi IT mengatakan bahwa server penuh dan membutuhkan peningkatan namun anggaran terbatas. Apa sikap Anda?",
+    opts: [
+      "Saya tunggu instruksi Dirjen agar tidak menambah beban kerja staf.",
+      "Saya koordinasikan IT dan anggaran, usulkan kuota prioritas warga difabel.",
+      "Saya jelaskan ke warga \"sistem pusat sedang overload dan mohon bersabar\".",
+      "Saya inisiasi hybrid online-offline sambil buat dashboard real-time feedback.",
+      "Saya abaikan keluhan, fokus promosi layanan online lain yang tidak memiliki gangguan."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Sebagai CS Dinas Kesehatan Sumut, Anda mendapati lansia yang bingung dalam menggunakan app vaksin booster 2026. Respons Anda?",
+    opts: [
+      "Saya suruh lansia download app sendiri sesuai SOP digitalisasi.",
+      "Saya bantu daftar manual sambil koordinasi dokter buat shift khusus.",
+      "Saya mengatakan bahwa aplikasi wajib nasional, pelayanan offline hanya untuk kuota terbatas.",
+      "Saya buat helpdesk lansia dan training CS satu desa dalam seminggu.",
+      "Saya prioritaskan vaksin anak muda dulu biar target nasional tercapai."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Anda bekerja sebagai staf Dukcapil, tetangga Anda yang miskin tidak terdata sebagai penerima bansos DTKS meminta bantuan kepada anda. Setelah anda konfirmasi, Kelurahan bilang \"data sudah final\". Sikap Anda?",
+    opts: [
+      "Saya sarankan tetangga urus sendiri ke kelurahan yang berwenang.",
+      "Saya verifikasi data ke DTKS pusat dan laporkan ke camat.",
+      "Saya anggap biasa, distribusi bansos memang sering ada kesalahan.",
+      "Saya bentuk tim cross-kelurahan untuk verifikasi ulang seluruh data penerima.",
+      "Saya tidak ikut campur karena bukan ranah tugas Dukcapil."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Anda sedang melakukan inspeksi Posyandu, sesampainya di sana terdapat ibu hamil yang komplain bahwa obat sering kurang stok, petugas pencatat sakit. Apa tindakan yang dapat dilakukan?",
+    opts: [
+      "Saya fokus inspeksi stok obat sesuai tugas pokok pembinaan.",
+      "Saya bantu layani ibu hamil sambil catat kebutuhan ke puskesmas.",
+      "Saya sarankan ibu beli obat di apotek swasta terdekat dulu.",
+      "Saya koordinasi puskesmas dan posyandu tetangga untuk mengirimkan stok darurat.",
+      "Saya tunggu petugas sembuh besok, hari ini libur Posyandu."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Anda diarahkan atasan untuk mengikuti pelatihan digitalisasi PBB dan jadwal yang ditentukan ternyata bentrok dengan libur Lebaran. Sikap Anda?",
+    opts: [
+      "Saya izin tidak mengikuti pelatihan karena libur Lebaran prioritas keluarga.",
+      "Saya ikut pelatihan penuh dan reschedule jadwal berlibur ke hari lain.",
+      "Saya ikut via Zoom sambil santai di rumah libur.",
+      "Saya ikut full training dan share materi ke tim, serta memberikan pengertian kepada keluarga untuk memahami kondisi.",
+      "Saya minta panitia ganti jadwal sesuai kebutuhan pribadi."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Warga komplain tagihan PDAM melonjak 300% tapi pemakaian normal. Petugas curiga kebocoran pipa. Sebagai seorang petugas pencatatan apa yang sebaiknya dilakukan?",
+    opts: [
+      "Saya anggap wajar fluktuasi bulanan rumah tangga.",
+      "Saya jadwalkan pengecekan pipa oleh tim teknis lapangan.",
+      "Saya tampung keluhan untuk evaluasi tahun depan.",
+      "Saya koordinasi kondisi meteran dengan tim teknis dan tagihan jadi gratis.",
+      "Saya tunggu keluhan berhenti sendiri seperti bulan lalu."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Anda pegawai Disnaker yang bertugas sebagai pencari kerja bagi difabel. Apa tindakan yang paling efektif?",
+    opts: [
+      "Saya sarankan cari lowongan swasta via marketplace.",
+      "Saya konfirmasi panitia job fair dan usul kuota inklusi.",
+      "Saya anggap wajar jika difabel ikut job fair kompetitif.",
+      "Saya buat job matching khusus difabel dengan MoU perusahaan inklusi.",
+      "Saya tidak ikut campur urusan panitia job fair."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Pengguna aplikasi SP4N-LAPOR! mengajukan komplain layanan terlambat selama 30 hari. Padahal informasi di dashboard mengatakan bahwa target 7 hari selesai. Respons Anda sebagai staff informasi adalah?",
+    opts: [
+      "Saya jawab \"sedang proses sesuai antrean\".",
+      "Saya cek SOP internal dan follow up dinas.",
+      "Saya tutup laporan setelah 3x follow up standar.",
+      "Saya analisis root cause dan melakukan koordinasi workflow digital.",
+      "Saya forward ke helpdesk pusat tanpa follow up."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Pasien COVID yang sedang menjalani isolasi komplain oksigen habis tengah malam. Logistik bilang besok pagi seluruh perlengkapan baru tiba. Respons terbaik yang dapat dilakukan adalah?",
+    opts: [
+      "Saya bilang sabar, karena pagi stok baru pasti datang.",
+      "Saya koordinasi rumah sakit tetangga untuk dapat mengirimkan oksigen darurat.",
+      "Saya catat keluhan untuk rapat mingguan.",
+      "Saya aktifkan SOP darurat dan berkoordinasi pada setiap elemen untuk membuka stok buffer.",
+      "Saya anggap risiko isolasi mandiri akan seperti ini dan pasti akan bisa tertangani."
+    ]
+  },
+  {
+    sec: "A",
+    text: "Warga miskin tak dapat PKH karena KTP beda domisili. Sebagai seorang gubernur baru tindakan Anda sebaiknya?",
+    opts: [
+      "Saya arahkan untuk pindah KTP sesuai domisili sekarang.",
+      "Saya cek data terpadu dan akan berkoordinasi dengan Dinas Sosial.",
+      "Saya anggap prosedur KTP wajib dipenuhi.",
+      "Saya usulkan kepada warga untuk mengecek proses bantuan jika nanti ada lagi.",
+      "Saya tidak urus karena itu merupakan tugas Dinas Sosial."
+    ]
+  },
+  // B. JEJARING KERJA (11-20)
+  {
+    sec: "B",
+    text: "Rekan senior tolak penerapan aplikasi e-office baru, akibatnya laporan proyek telat terkumpul dari deadline 3 hari lalu. Sebagai koordinator dikap Anda?",
+    opts: [
+      "Saya biarkan, karena fokus laporan saya juga banyak.",
+      "Saya berikan teguran lisan dan menjelaskan manfaat serta menerapkan training bersama.",
+      "Saya lapor atasan agar diberikan sanksi disiplin.",
+      "Saya memberikan sanksi tegas karena perbuatannya dapat mengganggu pekerjaan.",
+      "Saya ganti rekan senior dengan junior lincah."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Divisi sales mengalami profit minus 20% dan mereka meminta bantuan tim marketing Anda. Sedangkan tim anda juga memiliki target ketat yang harus dipenuhi. Sikap anda?",
+    opts: [
+      "Saya tolak, fokus capai target divisi sendiri.",
+      "Saya bantu dan buat strategi digital cross-divisi.",
+      "Saya kasih tips umum tanpa turun tangan.",
+      "Saya membentuk tim task force sales sehingga target marketing tercapai bersama.",
+      "Saya anggap masalah internal divisi sales."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Rekan Anda sukses besar dalam proyek tender nasional. Namun pimpinan anda tidak memberikan apresiasi?",
+    opts: [
+      "Saya anggap hal biasa karena rekan tidak punya koneksi.",
+      "Saya beri apresiasi pribadi saat rapat bulanan.",
+      "Saya menjelaskan kemampuan rekan kepada pimpinan dan mengucapkan selamat.",
+      "Saya usul penghargaan kinerja berbasis kontribusi tim saja.",
+      "Saya tidak komentar, bukan urusan saya."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Panitia job fair meminta bantuan tenda dan sound system dadakan. Sedangkan tim logistik Anda sibuk?",
+    opts: [
+      "Saya tolak karena pekerjaan tim logistik sedang overload.",
+      "Saya pinjamkan tenda saja tanpa sound.",
+      "Saya koordinasi vendor external bersama panitia.",
+      "Saya realokasi logistik dan berikan training panitia mandiri.",
+      "Saya bantu mengurus keperluan panitia."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Atasan meminta rekap 5 tahun manual kepada anda padahal ada aplikasi baru. Tindakan yang harus dilakukan adalah?",
+    opts: [
+      "Saya kerjakan manual meski butuh 3 hari.",
+      "Saya menggunakan aplikasi dan menginformasikan keunggulannya kepada atasan.",
+      "Saya minta staf untuk membuat laporan dengan aplikasi tersebut.",
+      "Saya minta atasan buat SOP dalam pelaksanaan tugas.",
+      "Saya menjelaskan manfaat penggunaan aplikasi dan mengerjakan rekap setelah pemberian izin atasan."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Divisi lain kesulitan dalam mengerjakan proposal MoU tender nasional, Anda ingin membantu tetapi tim Anda juga menghadapi deadline ketat. Tindakan anda?",
+    opts: [
+      "Saya tolak sopan, fokus target divisi sendiri.",
+      "Saya bantu 2 jam konsultasi strategi tender.",
+      "Saya kasih kontak vendor biasa kami saja.",
+      "Saya arahkan mereka diskusi lintas divisi lain.",
+      "Saya anggap urusan bisnis divisi lain."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Rekan lama anda ternyata adalah pembimbing lapangan yang akan bekerja sama dengan kantor tempat anda bekerja, namun karena hubungan masa kuliah yang buruk. Sebagai ketua koordinasi tindakan anda?",
+    opts: [
+      "Saya tetap profesional fokus melakukan pekerjaan.",
+      "Saya koordinasi demi kepentingan kantor.",
+      "Saya minta ganti pembimbing lapangan lain.",
+      "Saya tetap dialog profesional demi kantor.",
+      "Saya abaikan rekan, fokus bekerja saja."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Ketua acara tahun lalu banyak sekali memiliki kekurangan, namun karena dia adalah senior maka rekan minta ikuti saja pola senior tersebut dalam pelaksanaan acara tahun ini. Sikap anda?",
+    opts: [
+      "Saya sampaikan pengalaman sukses saja.",
+      "Saya share semua pengalaman termasuk kekurangan.",
+      "Saya buat forum tim lama dan baru untuk evaluasi pola.",
+      "Saya ikut pola lama karena waktu mepet.",
+      "Saya tolak diminta berbagi pengalaman."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Rapat tim penting bentrok dengan pertemuan janji pelanggan penting. Sebagai sales manager anda akan?",
+    opts: [
+      "Saya hadir rapat sebentar untuk mendengar poin utama.",
+      "Saya prioritaskan pelanggan dan meminta notulensi rapat via WA.",
+      "Saya usulkan agar bisa mengikuti rapat hybrid untuk fleksibel.",
+      "Saya atur ulang jadwal pelanggan post-rapat.",
+      "Saya skip rapat karena pelanggan nomor satu."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Program kompetensi internasional yang akan diselenggarakan mewajibkan seluruh peserta yang hadir bisa menggunakan perangkat lunak versi terbaru, tetapi pihak internal kantor tidak memiliki karyawan yang memenuhi syarat. Sebagai HR Manager apa tindakan anda?",
+    opts: [
+      "Saya cari karyawan dari eksternal perusahaan yang terpercaya.",
+      "Saya optimalkan SDM internal dulu walaupun tidak mengerti.",
+      "Saya yakinkan direksi untuk melakukan pelatihan singkat kepada karyawan.",
+      "Saya bentuk tim khusus dalam proses pelatihan dan pelaksanaan.",
+      "Saya tunda mengikuti program sampai ada ahli."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Anda junior leader tim proyek multikultur, senior konflik dengan ide desain yang anda buat karena dianggap terlalu-modern. Sikap anda?",
+    opts: [
+      "Saya diam, tunggu senior selesaikan sendiri.",
+      "Saya mediasi apapun yang diinginkan senior.",
+      "Saya fasilitasi diskusi tim untuk cari titik tengah desain.",
+      "Saya presentasi data user sebagai argumen desain modern.",
+      "Saya ganti anggota yang selalu konflik."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Supervisor baru yang berasal dari kota A berbicara dengan nada keras dan mendapatkan kecaman dari warga B yang berbicara dengan halus. Sebagai manajer tindakan anda?",
+    opts: [
+      "Saya biarkan, urusan pribadi karyawan.",
+      "Saya mediasi budaya bicara keras dan halus.",
+      "Saya training komunikasi semua karyawan.",
+      "Saya buat panduan komunikasi lintas budaya.",
+      "Saya pindah supervisor ke cabang lain."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Rapat walikota hari ini sedang membahas bansos bencana yang ternyata memiliki anggaran terbatas karena anggaran sudah dialokasi kepada proyek lain. Sebagai Kepala dinas apa tindakan anda?",
+    opts: [
+      "Saya realokasi anggaran dari dinas yang memiliki anggaran sesuai.",
+      "Saya usul bantuan sesuai kemampuan dinas dan alokasikan dengan terperinci.",
+      "Saya turun langsung bantu korban bencana.",
+      "Saya koordinasi lintas dinas agar mendapat alokasi sesuai anggaran.",
+      "Saya pinjamkan aset dinas operasional."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Kantor anda memiliki tim yang terdiri dari anak muda kreatif tapi seringkali mereka malas dalam menjalankan tugas sesuai SOP. Sikap anda sebagai Kepala divisi?",
+    opts: [
+      "Saya minta pimpinan ganti tim agar bisa dikondisikan.",
+      "Saya ajak tim saling hargai kerjasama dan patuhi aturan.",
+      "Saya terima perbedaan sikap individu karena tidak merugikan.",
+      "Saya buat ground rules kolaborasi tim yang harus dipatuhi bersama.",
+      "Saya biarkan tim atur sendiri selagi tidak merugikan."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Malam ini sebagian warga adu mulut karena meributkan batas pembagian hasil sawah. Sebagai sesama warga tindakan anda?",
+    opts: [
+      "Saya terima laporan untuk dipikirkan nanti.",
+      "Saya mediasi dan tenangkan kedua belah pihak.",
+      "Saya ajak diskusi dengan kepala dingin untuk cari solusi.",
+      "Saya bentuk musyawarah warga agar menghilangkan konflik.",
+      "Saya tidak ikut campur urusan warga."
+    ]
+  },
+  // B lanjutan (26-45 campuran)
+  {
+    sec: "B",
+    text: "Rekan tawari software crack gratis cybersecurity 2026 kepada anda karena ia merasa kasihan pada anda sebab Tugas belum selesai dan deadline besok. Tindakan anda?",
+    opts: [
+      "Saya pakai saja karena katanya aman semua.",
+      "Saya tolak dan mencari open source legal.",
+      "Saya pakai sementara sampai bisa membeli yang resmi.",
+      "Saya buat policy software legal dan mengaktifkan cloud gratis.",
+      "Saya lapor IT security internal untuk memberikan fitur keamanan."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Rekan senior anti dengan penggunaan komputer baru, sehingga seluruh tugas manual yang dia kerjakan terkumpul dengan lambat. Sebagai Koordinator tindakan anda?",
+    opts: [
+      "Saya bantu pengerjaan manual kalau terkait tugas saya.",
+      "Saya ajak belajar penggunaan komputer karena manfaat besar.",
+      "Saya mengatakan bahwa penggunaan komputer bagus walaupun tidak berminat.",
+      "Saya selalu adaptasi penggunaan komputer terbaru sehari-hari.",
+      "Saya biarkan selama tidak ganggu kerja saya."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Perusahaan anda merubah peraturan sistem cloud backup baru, rekan anda belum pengalaman dalam menggunakannya. Sikap anda sebagai Kepala admin?",
+    opts: [
+      "Saya arahkan rekan menggunakan perangkat lama yang sudah biasa.",
+      "Saya arahkan rekan mencari info pembelajaran layanan cloud skala besar.",
+      "Saya bersama rekan kunjungi situs resmi dan mempelajari.",
+      "Saya bentuk forum diskusi implementasi cloud.",
+      "Saya tunggu training resmi cloud backup."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Teknologi AI security terbaru akan diterapkan pada proses pelayanan. Sebagian besar penduduk adalah lansia yang sudah pasti belum paham dalam proses penggunaan. Sikap Anda?",
+    opts: [
+      "Saya yakin sistem lama masih aman jadi tetap pergunakan yang lama.",
+      "Saya ikut workshop khusus AI security dan memberikan sosialisasi di desa.",
+      "Saya pantau perkembangan sebelum terapkan.",
+      "Saya buat forum dan training bawahan cara penggunaan AI security.",
+      "Saya tunda sampai paham sendiri."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Aplikasi DTKS error dan akibatnya beberapa warga miskin tak terdata. Sebagai staf apa yang harus dilakukan?",
+    opts: [
+      "Saya sarankan warga urus manual dulu.",
+      "Saya pelajari aplikasi DTKS sendiri.",
+      "Saya berkoordinasi dengan Dukcapil untuk sinkronisasi data.",
+      "Saya buat pertemuan integrasi dan laksanakan DTKS real-time.",
+      "Saya anggap urusan Dinas Sosial."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Anda adalah perwakilan kantor untuk kompetisi riset nasional namun jadwalnya bentrok dengan deadline laporan keuangan 2026. Sebagai pekerja profesional sikap Anda?",
+    opts: [
+      "Saya skip kompetisi dan menjalankan pengerjaan laporan prioritas.",
+      "Saya optimasi waktu dan kolab bersama rekan lain.",
+      "Saya kerjakan pengerjaan laporan sebelum deadline sehingga bisa fokus pada perlombaan.",
+      "Saya mendelegasi laporan kepada staff dan tetap fokus riset kompetisi.",
+      "Saya menjelaskan kondisi kepada atasan dan mendiskusikan solusi bersama."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Kursus Inggris intensif yang harus dilakukan ternyata bentrok dengan proyek penting. Sebagai seorang Ketua divisi. Tindakan anda?",
+    opts: [
+      "Saya prioritaskan proyek penting dulu.",
+      "Saya ikut sela-sela waktu luang.",
+      "Saya optimasi waktu selesai sebelum kursus.",
+      "Saya ajak tim kursus + selesai proyek.",
+      "Saya rasa Inggris sudah cukup."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Laporan keuangan baru dikirim jam 15.00. Namun ada kesalahan dan tidak sesuai dengan SOP. Sikap anda adalah?",
+    opts: [
+      "Saya sesuaikan beberapa bagian dengan cepat.",
+      "Saya kembalikan laporan dan minta kirim ulang sesuai SOP.",
+      "Saya minta seluruh rekan cek ulang laporan.",
+      "Saya revisi seluruh laporan standar baru.",
+      "Saya lanjutkan final seperti semula."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Tender nasional akan melakukan rapat persetujuan siang ini. Tetapi dokumen resmi kurang dan waktu sangat singkat. Sikap anda?",
+    opts: [
+      "Saya paham dokumen resmi penting tetapi waktu tidak memadai.",
+      "Saya tambah dokumen tidak resmi agar lengkap.",
+      "Saya upayakan dokumen sah tetap ada meski memakan waktu.",
+      "Saya siapkan sistem dokumen resmi melalui daring.",
+      "Saya ikut tender pakai data yang ada saja."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Ide Anda benar tapi rekan yang mengadopsinya tidak mau mengakui bahwa ide dari anda. Saat rapat evaluasi apa yang akan anda lakukan?",
+    opts: [
+      "Saya dengar sampai selesai tanpa komentar.",
+      "Saya potong dan jelaskan bahwa itu ide saya tepat.",
+      "Saya apresiasi rekan dan tetap menyampaikan bahwa ini ide saya.",
+      "Saya tunggu giliran lalu memberi tanggapan.",
+      "Saya kritik pedas rekan tersebut karena berperilaku curang."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Tetangga anda melakukan suap untuk meloloskan anak dalam proses PMB di sekolah terkenal. Sebagai salah satu guru terhormat anda memiliki kewenangan terhadap proses seleksi. Kali ini Anda butuh uang karena anak kecelakaan motor. Tindakan anda?",
+    opts: [
+      "Saya terima suap untuk menutupi biaya pengobatan anak.",
+      "Saya sarankan ikut seleksi normal.",
+      "Saya loloskan demi tolong tetangga.",
+      "Saya ajak ikuti jalur resmi adil.",
+      "Saya pertimbangkan imbalan uangnya."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Bonus dosen dipotong karena penyesuaian anggaran, rekan resah karena khawatir akan terus terjadi hal yang sama. Sebagai senior 15 tahun. Tindakan anda?",
+    opts: [
+      "Saya tetap kerja tanpa prestasi tinggi.",
+      "Saya ajak fokus seluruh rekan dalam mengajar mahasiswa.",
+      "Saya pertimbangkan pindah institusi.",
+      "Saya targetkan prestasi pribadi.",
+      "Saya resign karena situasi tidak kondusif."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Profit tipis dan banyak karyawan resign. Sebagai Sales executive sikap anda?",
+    opts: [
+      "Saya optimalkan peran sesuai kapasitas.",
+      "Saya buat iklan digital profit menarik.",
+      "Saya tahu harus kontribusi terbaik.",
+      "Saya pakai modal perusahaan promosi.",
+      "Saya rasa tidak berdampak besar."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Akreditasi prodi jelek karena rata-rata lulusan hanya mampu di minimal 6 tahun. Saran anda selaku dosen tetap prodi tersebut adalah?",
+    opts: [
+      "Saya buat pelatihan skripsi intensif.",
+      "Saya libatkan dosen-mahasiswa solusi.",
+      "Saya berikan hak penuh dosen bimbing.",
+      "Saya minta laporan progres bimbingan.",
+      "Saya anggap tugas ketua prodi."
+    ]
+  },
+  {
+    sec: "B",
+    text: "Sistem pengembangan karir ternyata hanya ditujukan kepada karyawan mayoritas. Sebagai kepala divisi baru sikap anda?",
+    opts: [
+      "Saya tidak ubah kebiasaan lama.",
+      "Saya susun sistem karir transparan adil.",
+      "Saya akomodasi kebutuhan proporsional.",
+      "Saya tinjau ulang mekanisme karir.",
+      "Saya harap minoritas dapat kesempatan."
+    ]
+  },
+  // C. SOSIAL BUDAYA (41-45)
+  {
+    sec: "C",
+    text: "Berita hoax yang menjelekkan minoritas warga Batak Toba tersebar di medsos, sahabat anda share informasi ke grup RT. Sikap anda?",
+    opts: [
+      "Saya share biar warga aware bahaya.",
+      "Saya verifikasi fakta + edukasi grup.",
+      "Saya ignore, bukan urusan RT.",
+      "Saya buat forum dialog lintas etnis verifikasi.",
+      "Saya blokir sahabat penyebar hoax."
+    ]
+  },
+  {
+    sec: "C",
+    text: "Rekan tolak konsultan etnis minoritas karena dianggap aneh dan tidak sesuai, padahal usulan yang diberikan sangat alternatif dan track record bekerja bagus. Sikap anda?",
+    opts: [
+      "Saya panggil diskusi ke pimpinan.",
+      "Saya undang 2 konsultan presentasi.",
+      "Saya pertahankan demi hargai minoritas.",
+      "Saya pertimbangkan usulan tim.",
+      "Saya keluarkan anggota tim."
+    ]
+  },
+  {
+    sec: "C",
+    text: "Rumor manajer baru yang sangat intoleran terhadap agama minoritas beredar di kantor. Teman khawatir karena dia termasuk minoritas. Sikap anda?",
+    opts: [
+      "Saya ajak cari info valid bersama.",
+      "Saya tanya langsung ke manajer.",
+      "Saya yakin rumor pasti benar.",
+      "Saya tanya banyak orang konfirmasi.",
+      "Saya tidak khawatir ganti manajer."
+    ]
+  },
+  {
+    sec: "C",
+    text: "Teman yang vegetarian diejek oleh rekan lain karena menu ulang tahunnya seluruhnya adalah sayuran dan buah. Sikap anda melihat hal tersebut?",
+    opts: [
+      "Saya tidak ikut-ikutan ejekan.",
+      "Saya hentikan + ingatkan kemanusiaan.",
+      "Saya makan apa adanya syukur.",
+      "Saya ingatkan hormati pilihan agama.",
+      "Saya anggap candaan pertemanan."
+    ]
+  },
+  {
+    sec: "C",
+    text: "Ketua RT menunjuk satpam komplek tanpa musyawarah, warga protes karena tidak mengenal siapa satpam baru tersebut. Sikap anda menyikapi hal tersebut adalah?",
+    opts: [
+      "Saya setuju tunjuk langsung efisien.",
+      "Saya ingatkan musyawarah warga.",
+      "Saya ajak RT-warga musyawarah.",
+      "Saya mungkin bisa ingatkan RT.",
+      "Saya biarkan warga protes sendiri."
+    ]
+  }
+];
+
+// ── ANSWER KEY ─────────────────────────────────────────
+// Format: string of 5 letters, e.g. "DBCAE" means rank order D=1st, B=2nd, C=3rd, A=4th, E=5th
+// Score per question: 5=best answer, 4, 3, 2, 1=worst answer
+// answerKey[i] = correct ranking string for question i+1
+const answerKey = [
+  "DBCAE", // 1
+  "DBACE", // 2
+  "DBACE", // 3
+  "DBCAE", // 4
+  "BDCAE", // 5
+  "BDCAE", // 6
+  "DBACE", // 7
+  "BDCAE", // 8
+  "DBACE", // 9
+  "BACDE", // 10
+  "BDCEA", // 11
+  "DBCAE", // 12
+  "CDBEA", // 13
+  "CEDBA", // 14
+  "EBACD", // 15
+  "BCADE", // 16
+  "ADBEC", // 17
+  "CBADE", // 18
+  "CBAED", // 19
+  "DCAEB", // 20
+  "DEBCA", // 21
+  "DCBEA", // 22
+  "DBCEA", // 23
+  "DBCAE", // 24
+  "CBDAE", // 25
+  "BEDCA", // 26
+  "BCDEA", // 27
+  "DCBAE", // 28
+  "BDCAE", // 29
+  "CBADE", // 30
+  "ECDBA", // 31
+  "ACEBD", // 32
+  "DCABE", // 33
+  "DCEAB", // 34
+  "CDBAE", // 35
+  "DBACE", // 36
+  "BDACE", // 37
+  "BADCE", // 38
+  "BACDE", // 39
+  "CBDEA", // 40
+  "BDAEC", // 41
+  "ABCDE", // 42
+  "ACBDE", // 43
+  "BDACE", // 44
+  "CBDAE", // 45
+];
+
+// Score lookup: given the answer key string and the user's chosen option index (0-4),
+// return the score (5 for best, 1 for worst)
+function getScore(keyStr, optIdx) {
+  const keys = ['A','B','C','D','E'];
+  const chosen = keys[optIdx]; // e.g. 'B'
+  const rank = keyStr.indexOf(chosen); // 0=best, 4=worst
+  return 5 - rank; // 5, 4, 3, 2, 1
+}
+
+function getTotalScore() {
+  let total = 0;
+  answers.forEach((ans, i) => {
+    if (ans !== null) total += getScore(answerKey[i], ans);
+  });
+  return total;
+}
+
+// ── STATE ──────────────────────────────────────────────
+const TOTAL = questions.length;
+let answers = new Array(TOTAL).fill(null);
+let currentQ = 0;
+let timerInterval = null;
+let secondsLeft = 20 * 60;
+let quizSubmitted = false;
+
+// ── INIT ──────────────────────────────────────────────
+function startQuiz() {
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('quiz-main').style.display = 'block';
+  buildDots();
+  renderQ(0);
+  startTimer();
+}
+
+// ── DOTS ──────────────────────────────────────────────
+function buildDots() {
+  const wrap = document.getElementById('q-dots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'q-dot';
+    d.textContent = i + 1;
+    d.onclick = () => { currentQ = i; renderQ(i); };
+    wrap.appendChild(d);
+  }
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.q-dot');
+  dots.forEach((d, i) => {
+    d.className = 'q-dot';
+    if (answers[i] !== null) d.classList.add('answered');
+    if (i === currentQ) d.classList.add('current');
+  });
+}
+
+// ── RENDER QUESTION ──────────────────────────────────
+function renderQ(idx) {
+  const q = questions[idx];
+  document.getElementById('q-counter').textContent = `Soal ${idx + 1} dari ${TOTAL}`;
+  document.getElementById('section-tag').textContent = SECTIONS[q.sec] || q.sec;
+  document.getElementById('q-text').textContent = q.text;
+
+  const opts = document.getElementById('options-list');
+  opts.innerHTML = '';
+  const keys = ['A', 'B', 'C', 'D', 'E'];
+
+  q.opts.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[idx] === oi ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-key">${keys[oi]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOpt(idx, oi);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').style.display = idx === TOTAL - 1 ? 'none' : '';
+  document.getElementById('btn-submit').style.display = idx === TOTAL - 1 ? '' : 'none';
+
+  updateDots();
+  updateProgress();
+}
+
+function selectOpt(qIdx, optIdx) {
+  answers[qIdx] = optIdx;
+  renderQ(qIdx);
+}
+
+function goQ(dir) {
+  currentQ = Math.max(0, Math.min(TOTAL - 1, currentQ + dir));
+  renderQ(currentQ);
+}
+
+// ── PROGRESS ──────────────────────────────────────────
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('progress-bar').style.width = `${(answered / TOTAL) * 100}%`;
+}
+
+// ── TIMER ──────────────────────────────────────────────
+function startTimer() {
+  const el = document.getElementById('timer');
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+    el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    el.className = '';
+    if (secondsLeft <= 60) el.classList.add('danger');
+    else if (secondsLeft <= 5 * 60) el.classList.add('warn');
+
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      document.getElementById('timeout-overlay').classList.add('show');
+    }
+  }, 1000);
+}
+
+// ── SUBMIT ──────────────────────────────────────────────
+function submitQuiz() {
+  clearInterval(timerInterval);
+  showReview();
+}
+
+function forceSubmit() {
+  document.getElementById('timeout-overlay').classList.remove('show');
+  clearInterval(timerInterval);
+  showReview();
+}
+
+// ── REVIEW ──────────────────────────────────────────────
+function showReview() {
+  if (quizSubmitted) return;
+  quizSubmitted = true;
+
+  document.getElementById('quiz-main').style.display = 'none';
+  document.getElementById('review-screen-wrap').style.display = 'block';
+
+  const answered = answers.filter(a => a !== null).length;
+  const skipped = TOTAL - answered;
+
+  // Calculate score
+  let totalScore = 0;
+  let bestCount = 0; // got score 5
+  let wrongCount = 0; // got score <= 2
+  answers.forEach((ans, i) => {
+    if (ans !== null) {
+      const s = getScore(answerKey[i], ans);
+      totalScore += s;
+      if (s === 5) bestCount++;
+      if (s <= 2) wrongCount++;
+    }
+  });
+  const maxScore = TOTAL * 5;
+
+  document.getElementById('review-stats').innerHTML = `
+    <div class="stat-pill">Total Soal: <span>${TOTAL}</span></div>
+    <div class="stat-pill">Dijawab: <span>${answered}</span></div>
+    <div class="stat-pill">Dilewati: <span>${skipped}</span></div>
+  `;
+
+  // Insert score banner before review list
+  const scoreBanner = document.createElement('div');
+  scoreBanner.className = 'score-banner';
+  scoreBanner.innerHTML = `
+    <div class="score-big">${totalScore} <span style="font-size:22px;color:var(--muted)">/ ${maxScore}</span></div>
+    <div class="score-label">Total Skor TKP kamu</div>
+    <div class="score-pills">
+      <div class="score-pill-green">✓ Jawaban Terbaik: ${bestCount}</div>
+      <div class="score-pill-red">✗ Kurang Tepat: ${wrongCount}</div>
+      <div class="score-pill-muted">— Dilewati: ${skipped}</div>
+    </div>
+  `;
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  list.before(scoreBanner);
+
+  const keys = ['A', 'B', 'C', 'D', 'E'];
+
+  questions.forEach((q, i) => {
+    const ans = answers[i];
+    const div = document.createElement('div');
+
+    let badge, answerRow, itemClass;
+
+    if (ans === null) {
+      itemClass = 'skipped-item';
+      badge = `<span class="review-badge badge-skipped">Dilewati</span>`;
+      answerRow = `<div class="review-answer-row"><span class="review-skipped-label">— Tidak dijawab</span></div>`;
+    } else {
+      const score = getScore(answerKey[i], ans);
+      const bestLetterIdx = keys.indexOf(answerKey[i][0]); // index of best answer letter
+      const isBest = (score === 5);
+
+      itemClass = isBest ? 'correct-item' : 'wrong-item';
+      badge = isBest
+        ? `<span class="review-badge badge-correct">Terbaik ★ +${score}</span>`
+        : `<span class="review-badge badge-wrong">+${score} poin</span>`;
+
+      const userChoiceClass = isBest ? 'correct-choice' : 'wrong-user';
+      const userRow = `
+        <div class="review-answer-row">
+          <span class="review-label">Jawaban kamu:</span>
+          <span class="review-choice ${userChoiceClass}">${keys[ans]}</span>
+          <span class="review-choice-text">${q.opts[ans]}</span>
+        </div>`;
+
+      const keyRow = isBest ? '' : `
+        <div class="review-key-row">
+          <span class="review-key-label">Jawaban terbaik:</span>
+          <span class="review-choice correct-choice">${answerKey[i][0]}</span>
+          <span class="review-choice-text">${q.opts[bestLetterIdx]}</span>
+        </div>
+        <div class="review-key-row" style="color:var(--muted);font-size:12px;margin-top:4px;">
+          Urutan nilai: ${answerKey[i].split('').map((l,ri) => `<span style="color:var(--accent)">${l}</span>=${5-ri}`).join(' › ')}
+        </div>`;
+
+      answerRow = userRow + keyRow;
+    }
+
+    div.className = 'review-item ' + itemClass;
+    div.innerHTML = `
+      <div class="review-q-num">Soal ${i + 1} &nbsp; ${badge}</div>
+      <div class="review-q-text">${q.text}</div>
+      ${answerRow}
+    `;
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
